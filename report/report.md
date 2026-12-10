@@ -12,12 +12,12 @@ New York City Airbnb Open Data from Kaggle (https://www.kaggle.com/dgomonov/new-
 
 ## 3. Cleaning
 
-The data had no duplicate rows and clean category names, but it had other problems:
+The data had no duplicate rows, but it had other problems:
 
 - 10,052 listings with no reviews had no `reviews_per_month` and no `last_review`. The rate was filled with 0 (the true value) and the date was left empty.
 - 11 listings had a price of 0 and 239 had a price above 1,000 dollars, many of them placeholders such as 9999 and 10000. These were dropped.
 - 14 listings asked for more than 365 nights (up to 1,250). These were dropped.
-- 3,238 other prices were high for their borough and room type but looked real, so they were kept.
+- 2,733 other prices were above the IQR fence (334 dollars) but looked like real expensive homes, so they were kept.
 
 In total 264 rows (0.54%) were dropped. The median price barely moved (106 to 105), so the dropped rows were extreme values, not typical listings.
 
@@ -25,8 +25,7 @@ In total 264 rows (0.54%) were dropped. The median price barely moved (106 to 10
 
 1. **Room type matters most.** Median price is 160 for an entire home, 70 for a private room and 45 for a shared room. The gap appears in every borough.
 2. **Location matters on its own.** Manhattan ranks first for all three room types, for example 190 for an entire home against 145 in Brooklyn.
-3. **Reviews, availability and minimum nights are only weakly linked to price** (Spearman -0.049, 0.083 and 0.103). These are correlations, not causes.
-4. **Expensive listings gather in Manhattan.** 72.4% of listings at 300 dollars or more are there, and the ten most expensive neighbourhoods are all in Manhattan.
+3. **Reviews, availability and minimum nights are only weakly linked to price** (correlation -0.058, 0.118 and 0.024). These are correlations, not causes.
 
 ![Median price by borough and room type](figures/4_median_heatmap.png)
 

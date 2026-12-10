@@ -44,7 +44,7 @@ data-science-project/
 |---|---|---|
 | 1 | `01_data_understanding.ipynb` | Problem, success criterion, source, size, column meanings, 5 analytical questions |
 | 2 | `02_data_analysis.ipynb` | 10 questions answered with pandas on the raw data |
-| 3 | `03_cleaning.ipynb` | Finds every data problem, fixes it, writes the cleaning log and the cleaned data |
+| 3 | `03_cleaning.ipynb` | Finds the data problems, fixes them, writes the cleaning log and the cleaned data |
 | 4 | `04_eda.ipynb` | Descriptive statistics, relationships, 5 insights and the price range table |
 | 5 | `05_visualization.ipynb` | 6 charts, each with a question and a conclusion |
 
@@ -57,7 +57,7 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-Open the `notebooks/` folder and run notebooks 01 to 05 in order (Run All). All paths are relative, and every result comes from `data/raw/AB_NYC_2019.csv`.
+Open the `notebooks/` folder and run notebooks 01 to 05 in order (Run All). The first cell of each notebook installs the libraries if they are missing. All paths are relative, and every result comes from `data/raw/AB_NYC_2019.csv`.
 
 ## Cleaning summary
 
@@ -69,19 +69,18 @@ Full log: `data/cleaned/cleaning_log.csv` (also shown at the end of `03_cleaning
 | `last_review` missing (listing has no reviews) | 10,052 | Keep as missing |
 | `name` / `host_name` missing | 16 / 21 | Fill with "No name" / "Unknown" |
 | `last_review` stored as text | all | Convert to date |
-| `name` has line breaks or extra spaces | 406 | Clean the text |
 | Price is 0 | 11 | Drop |
 | Price above 1,000 dollars | 239 | Drop |
-| Price above the IQR fence of its borough and room type (up to 1,000) | 3,238 | Keep (real expensive listings) |
+| Price above the IQR fence of 334 dollars (up to 1,000) | 2,733 | Keep (real expensive listings) |
 | Minimum nights above 365 | 14 | Drop |
 | Availability is 0 days | 17,463 | Keep (cannot tell booked from inactive) |
-| Duplicates and category spelling | 0 | Nothing to fix |
+| Duplicate rows | 0 | Nothing to fix |
 
 264 rows were dropped in total (0.54%). The median price barely moved (106 to 105), while the mean fell from 152.7 to 141.3.
 
 ## Key results
 
-**1. Room type is the biggest price difference.** Median price: entire home 160, private room 70, shared room 45. An entire home costs 1.87 to 2.23 times a private room in every borough.
+**1. Room type is the biggest price difference.** Median price: entire home 160, private room 70, shared room 45. In every borough an entire home costs about twice a private room.
 
 ![Median price by room type](report/figures/3_price_by_room_type.png)
 
@@ -89,11 +88,9 @@ Full log: `data/cleaned/cleaning_log.csv` (also shown at the end of `03_cleaning
 
 ![Median price by borough and room type](report/figures/4_median_heatmap.png)
 
-**3. Reviews, availability and minimum nights have only weak links to price.** Spearman correlation with price: number of reviews -0.049, availability 0.083, minimum nights 0.103. These are weak, and a correlation does not show cause.
+**3. Reviews, availability and minimum nights have only weak links to price.** Correlation with price: number of reviews -0.058, availability 0.118, minimum nights 0.024. These are weak, and a correlation does not show cause.
 
-**4. Expensive listings gather in Manhattan.** 72.4% of listings priced at 300 dollars or more are in Manhattan, and the 10 most expensive neighbourhoods (Tribeca first, median 282) are all in Manhattan.
-
-![Price map](report/figures/5_price_map.png)
+![Reviews vs price](report/figures/5_reviews_vs_price.png)
 
 ### Suggested price range (answer to the success criterion)
 
