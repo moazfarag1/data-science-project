@@ -1,15 +1,12 @@
-problem,rows_affected,decision,reason
-Duplicate rows or ids,0,Nothing to do,No exact duplicate rows and no repeated id
-"Possible repeated listing (same host, location, room type, price)",2,Keep,"Different titles and review counts, so they are two rooms in the same building"
-Inconsistent category spelling,0,Nothing to do,"Borough, room type and neighbourhood have no extra spaces or case differences"
-reviews_per_month missing,10052,Fill with 0,"Missing only where number_of_reviews is 0, so the true rate is 0. The median (0.72) would invent reviews"
-last_review missing,10052,Keep as missing,"The listing has no review, so there is no date. Any filled date would be false"
-name missing,16,Fill with 'No name',Text title is not used in the price analysis; the rest of the row is valid
-host_name missing,21,Fill with 'Unknown',host_id already identifies the host; the rest of the row is valid
-last_review stored as text,48895,Convert to datetime,Dates can then be compared and sorted
-name has line breaks or extra spaces,406,Replace line breaks with a space and strip,Makes titles readable; does not change any number
-price is 0,11,Drop rows,"A free night is not a real price, and price is the variable we study"
-"price above 1,000 dollars",239,Drop rows,"Many look like placeholders (9999, 10000) or are not ordinary stays (film locations, Super Bowl offers). They are 0.5% of rows and would only distort the ranges a typical host needs"
-"price above the IQR fence of its borough and room type (up to 1,000)",3238,Keep,"Real expensive listings. The price range uses the median and quartiles, which these values barely move"
-minimum_nights above 365,14,Drop rows,A stay of more than a year is not a short-term rental; values like 999 and 1250 look like placeholders
-availability_365 is 0,17463,Keep,Could be fully booked or inactive; the data cannot tell which. Their prices are still real asking prices
+problem,rows,decision,reason
+Duplicate rows,0,Nothing to do,No duplicates found
+reviews_per_month missing,10052,Fill with 0,"Listing has no reviews, so the rate is 0"
+last_review missing,10052,Keep empty,No review means no date; a filled date would be false
+name missing,16,Fill with No name,Rest of the row is valid
+host_name missing,21,Fill with Unknown,Rest of the row is valid
+last_review stored as text,48895,Convert to date,Dates can be compared and sorted
+price is 0,11,Drop rows,Not a real price
+"price above 1,000",239,Drop rows,"Placeholders like 9999 and 10000, not normal stays"
+"price above IQR fence (334) up to 1,000",2733,Keep,"Real expensive homes, mostly in Manhattan"
+minimum_nights above 365,14,Drop rows,Not a short stay; values like 999 and 1250
+availability_365 is 0,17463,Keep,Could be booked or inactive; the price is still real
