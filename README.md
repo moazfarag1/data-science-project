@@ -33,7 +33,7 @@ data-science-project/
 │   ├── 04_eda.ipynb
 │   └── 05_visualization.ipynb
 ├── report/                  short report, price range table and charts
-├── presentation/            3 minute presentation (.pptx)
+├── presentation/            presentation, 10 slides (.pptx)
 ├── requirements.txt
 └── README.md
 ```
