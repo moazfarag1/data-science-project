@@ -141,3 +141,6 @@ For further work:
 - Add occupancy or booking data, to check which prices actually get booked.
 - Build ranges by neighbourhood for the groups that have enough listings.
 
+## Use of AI tools
+
+The idea, the dataset, the problem and the success criterion are mine, and I directed the work with my own prompts. I used Claude Code to write the code and the written text in the notebooks, README, report and presentation. I understand every part and can explain and change it.
